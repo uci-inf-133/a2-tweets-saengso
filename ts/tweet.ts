@@ -38,6 +38,26 @@ private extractDistance(): { value: number; unit: 'mi' | 'km' | null } {
   return { value: parseFloat(m[1]), unit: m[2].toLowerCase() as 'mi' | 'km' };
 }
 
+private escapeHTML(s: string): string {
+    return s 
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+}
+
+private linkify(text: string): string {
+    return text.replace(/https?:\/\/\S+/g, (url) => {
+        const safe = this.escapeHTML(url);
+        return `<a href="${safe}" target="_blank" rel="noopener">${safe}</a>`;
+    })
+}
+
+private displayText(): string {
+    const note = this.writtenText.trim();
+    const base = note.length > 0 ? note : this.cleaned();
+    return base;
+}
+
 // Normalizes a raw activity phrase to a canonical label
 private normalizeActivity(s: string): string {
   const a = s.toLowerCase().trim();
@@ -106,10 +126,17 @@ private normalizeActivity(s: string): string {
   }
 
   getHTMLTableRow(rowNumber: number): string {
-    // will be used in Part 3; leave simple but valid for now
-    // (A later part can replace with a full row including a link.)
-    return `<tr data-row="${rowNumber}"></tr>`;
+    // Make text clickable 
+    const textHTML = this.linkify(this.escapeHTML(this.displayText()));
+    const activity = this.escapeHTML(this.activityType);
+
+    return `
+    <tr>
+        <td>${rowNumber}</td>
+        <td>${activity}</td>
+        <td>${textHTML}</td>
+    </tr>
+    `;
   }
-  
 }
 
