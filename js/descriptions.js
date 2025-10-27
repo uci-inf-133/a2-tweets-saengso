@@ -14,7 +14,7 @@ function getTableBody() {
 }
 
 function buildTweetObjects(rawTweets) {
-	return rawTweets.map(t => new Tweets(t.text, t.created_at));
+	return rawTweets.map(t => new Tweet(t.text, t.created_at));
 }
 
 function renderTable(tweets) {
