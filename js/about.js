@@ -61,6 +61,7 @@ function parseTweets(runkeeper_tweets) {
     ? '0.00%'
     : ((completedWithText.length / completedTweets.length) * 100).toFixed(2) + '%';
 
+  setAllByClass('written', completedWithText.length);
   setAllByClass('writtenPct', writtenPct);
 }
 
