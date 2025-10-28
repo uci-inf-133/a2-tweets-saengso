@@ -38,7 +38,7 @@ function parseTweets(runkeeper_tweets) {
   // Build Tweet objects (uses js/tweet.js compiled from ts/tweet.ts)
   const tweets = runkeeper_tweets.map(t => new Tweet(t.text, t.created_at));
 
-  // We work with COMPLETED, distance-based tweets with a recognized activity
+  // work with COMPLETED, distance-based tweets with a recognized activity
   const completed = tweets.filter(
     t => t.source === 'completed_event' && t.distance > 0 && t.activityType !== 'unknown'
   );
@@ -69,13 +69,16 @@ function parseTweets(runkeeper_tweets) {
     cur.n += 1;
   }
   const avgs = Array.from(sums, ([activity, { sum, n }]) => ({
-    activity, avg: n ? sum / n : 0
+    activity, 
+    avg: n ? sum / n : 0
   })).filter(x => x.avg > 0);
 
-  avgs.sort((a, b) => b.avg - a.avg);
-  if (avgs.length) {
-    setText(IDS.longestActivityType, avgs[0].activity);
-    setText(IDS.shortestActivityType, avgs[avgs.length - 1].activity);
+  const avgsTop3 = avgs.filter(x => top3.includes(x.activity));
+
+  avgsTop3.sort((a, b) => b.avg - a.avg);
+  if (avgsTop3.length) {
+    setText(IDS.longestActivityType, avgsTop3[0].activity);
+    setText(IDS.shortestActivityType, avgsTop3[avgsTop3.length - 1].activity);
   }
 
   // ---------- Weekday vs Weekend average distance (across all completed) ----------
@@ -156,7 +159,7 @@ function parseTweets(runkeeper_tweets) {
     }
   };
 
-  // ---------- Render charts to your exact containers ----------
+  // ---------- Render charts to exact containers ----------
   vegaEmbed(IDS.activityVis, countsSpec, { actions: false });
 
   // Render both distance charts, but show only one at a time.

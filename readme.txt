@@ -27,6 +27,7 @@
 - https://vega.github.io/vega-lite/docs/aggregate.html
 - https://vega.github.io/vega-lite/examples/
 - https://vega.github.io/editor/#/examples/vega-lite/bar
+- https://coderpad.io/blog/development/the-complete-guide-to-regular-expressions-regex/
 
 4. What classmates or other individuals did you consult as part of this assignment? What did you discuss?
 - Asked a friend about the vega-lite graphs and mentioned how I would need to build out the datasets before setting up the graphs. 
