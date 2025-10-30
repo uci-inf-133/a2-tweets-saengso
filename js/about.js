@@ -8,10 +8,10 @@ function parseTweets(runkeeper_tweets) {
   // Build Tweet objects
   const tweet_array = runkeeper_tweets.map(t => new Tweet(t.text, t.created_at));
 
-  // ===== 1) Count total =====
+  // 1) Count total =====
   document.getElementById('numberTweets').innerText = tweet_array.length;
 
-  // ===== 2) Earliest & latest dates =====
+  // 2) Earliest & latest dates =====
   const times = tweet_array.map(t => t.time.getTime());
   const earliest = new Date(Math.min(...times));
   const latest = new Date(Math.max(...times));
@@ -20,7 +20,7 @@ function parseTweets(runkeeper_tweets) {
   document.getElementById('firstDate').innerText = earliest.toLocaleDateString('en-US', fmtOpts);
   document.getElementById('lastDate').innerText = latest.toLocaleDateString('en-US', fmtOpts);
 
-  // ===== 3) Categories & percentages =====
+  // 3) Categories & percentages =====
   const totals = {
     completed_event: 0,
     live_event: 0,

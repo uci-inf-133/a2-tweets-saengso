@@ -60,7 +60,7 @@ function parseTweets(runkeeper_tweets) {
   if (top3[1]) setText(IDS.secondMost, top3[1]);
   if (top3[2]) setText(IDS.thirdMost, top3[2]);
 
-  // ---------- Longest/shortest activity types by average distance ----------
+  // Longest/shortest activity types by average distance 
   const sums = new Map(); // activity -> {sum, n}
   for (const t of completed) {
     if (!sums.has(t.activityType)) sums.set(t.activityType, { sum: 0, n: 0 });
@@ -81,7 +81,7 @@ function parseTweets(runkeeper_tweets) {
     setText(IDS.shortestActivityType, avgsTop3[avgsTop3.length - 1].activity);
   }
 
-  // ---------- Weekday vs Weekend average distance (across all completed) ----------
+  // Weekday vs Weekend average distance (across all completed) 
   let weekSum = 0, weekN = 0, wkndSum = 0, wkndN = 0;
   for (const t of completed) {
     if (isWeekend(t.time)) { wkndSum += t.distance; wkndN++; }
@@ -91,7 +91,7 @@ function parseTweets(runkeeper_tweets) {
   const wkndAvg = wkndN ? wkndSum / wkndN : 0;
   setText(IDS.weekdayOrWeekendLonger, weekAvg >= wkndAvg ? 'weekdays' : 'weekends');
 
-  // ---------- Build datasets for charts ----------
+  // Build datasets for charts 
   const allCounts = countsArr; // [{ activity, count }]
 
   const byDayTop3 = completed
@@ -103,7 +103,7 @@ function parseTweets(runkeeper_tweets) {
       dowLabel: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][dayOfWeek(t.time)]
     }));
 
-  // ---------- Vega-Lite specs ----------
+  // Vega-Lite specs 
   // 1) Activity counts bar chart
   const countsSpec = {
     $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
@@ -159,7 +159,7 @@ function parseTweets(runkeeper_tweets) {
     }
   };
 
-  // ---------- Render charts to exact containers ----------
+  // Render charts to exact containers
   vegaEmbed(IDS.activityVis, countsSpec, { actions: false });
 
   // Render both distance charts, but show only one at a time.
